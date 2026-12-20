@@ -1,3 +1,4 @@
 name=Weather
 search=City name
 row=library
+relocatable=1

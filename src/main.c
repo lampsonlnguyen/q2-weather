@@ -19,11 +19,13 @@
 #include <unistd.h>
 
 #define SOCKET_PATH "/tmp/q2-weather.browse.sock"
-#define STATE_PATH "/mnt/mmc/.weather/state"
-#define STATE_TEMP "/mnt/mmc/.weather/state.tmp"
-#define MANUAL_HOME_PATH "/mnt/mmc/.weather/manual-home"
-#define UNITS_PATH "/mnt/mmc/.weather/units"
-#define UNITS_TEMP "/mnt/mmc/.weather/units.tmp"
+#define Q2_APP_ID "weather"
+#include "q2_app_dir.h"   /* .weather, or .q2/apps/weather on Q2 Pod 2.x */
+#define STATE_PATH q2_app_path("state")
+#define STATE_TEMP q2_app_path("state.tmp")
+#define MANUAL_HOME_PATH q2_app_path("manual-home")
+#define UNITS_PATH q2_app_path("units")
+#define UNITS_TEMP q2_app_path("units.tmp")
 #define CAPS_PATH "/tmp/q2-addon.caps" /* the firmware's card-app words */
 #define WIRE_MAX 8192
 #define ROW_MAX 32768
@@ -585,7 +587,7 @@ static void page_settings(Reply *r) {
     if (error && !pending && !wifi_link())
         info(r, "Wi-Fi is off", "Weather shows what it last got");
     else if (error && !pending)
-        info(r, "Last update failed", "Details in .weather/weather.log");
+        info(r, "Last update failed", "Details in weather.log in the app folder");
     info(r, "Forecasts", "Open-Meteo" DOT "MET Norway, CC BY 4.0");
     info(r, "Places", "Open-Meteo" DOT "OpenStreetMap, ODbL");
     /* asked again every 2 s, so a choice's subtitle and an update show at once */
