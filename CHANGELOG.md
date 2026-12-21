@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.4.2 (2026-12-21)
+
+### Changed
+- **Works from either app folder:** on Q2 Pod 2.0.6 and later the App Store can keep Weather in `.q2/apps/weather/` instead of `.weather/` at the card's root (`relocatable=1`). Your settings, saved cities, condition pictures and `weather.log` move with it; Weather finds its folder through `Q2_APP_DIR`, and from its launcher on older Q2 Pod.
+
+### Fixed
+- CI no longer runs the leftover job that tried to publish v1.3.0 on every push.
+
 ## v1.4.0 — a Q2 Pod card app (2026-11-21)
 
 ### Changed
